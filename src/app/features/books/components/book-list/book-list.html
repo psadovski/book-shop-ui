@@ -1,0 +1,19 @@
+<h2>Lista książek</h2>
+
+@if (books | async; as page) {
+  <p>Znaleziono książek: {{ page.totalElements }}</p>
+
+  @for (book of page.content; track book.id) {
+    <div>
+      <h3>{{ book.title }}</h3>
+
+      <p>ISBN: {{ book.isbn }}</p>
+
+      <p>Kategoria: {{ book.category }}</p>
+
+      <p>Cena: {{ book.price }} zł</p>
+    </div>
+  }
+} @else {
+  <p>Trwa ładowanie książek</p>
+}
